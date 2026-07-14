@@ -32,6 +32,21 @@
                                name="phone"
                                class="form-control"/>
                     </div>
+                    <div class="mb-3">
+                        <label>City</label>
+                        <input type="text"
+                               name="city"
+                               class="form-control"
+                               required="required"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Country</label>
+                        <input type="text"
+                               name="country"
+                               class="form-control"
+                               required="required"/>
+                    </div>
 
                     <div class="mb-3">
                         <label>Position</label>

@@ -59,6 +59,10 @@
                         <field name="name"/>
                         <field name="email"/>
                         <field name="phone"/>
+
+                        <field name="city"/>
+                        <field name="country"/>
+
                         <field name="position"/>
                         <field name="experience"/>
                     </group>
