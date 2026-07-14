@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_recruitment_request_tree" model="ir.ui.view">
+        <field name="name">recruitment.request.tree</field>
+        <field name="model">recruitment.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="position"/>
+                <field name="stage"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_recruitment_request_form" model="ir.ui.view">
+        <field name="name">recruitment.request.form</field>
+        <field name="model">recruitment.request</field>
+        <field name="arch" type="xml">
+            <form string="Recruitment Request">
+
+                <header>
+
+                    <field name="stage" widget="statusbar"/>
+
+                    <button name="action_send_to_ceo"
+                            string="Send to CEO"
+                            type="object"
+                            class="btn-primary"
+                            invisible="stage != 'draft'"/>
+
+                    <button name="action_schedule_interview"
+                            string="Schedule Interview"
+                            type="object"
+                            class="btn-primary"
+                            invisible="stage != 'under_ceo_review'"/>
+
+                    <button name="action_pass_interview"
+                            string="Pass Interview"
+                            type="object"
+                            class="btn-primary"
+                            invisible="stage != 'interview_scheduled'"/>
+
+                    <button name="action_submit_exam"
+                            string="Submit Exam"
+                            type="object"
+                            class="btn-primary"
+                            invisible="stage != 'exam_scheduled'"/>
+
+                </header>
+
+                <sheet>
+
+                    <group string="Applicant Information">
+                        <field name="name"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="position"/>
+                        <field name="experience"/>
+                    </group>
+
+                    <group string="Interview">
+                        <field name="interview_date"/>
+                        <field name="agreed_salary"/>
+                        <field name="interview_status"/>
+                    </group>
+
+                    <group string="Exam">
+                        <field name="exam_score"/>
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_recruitment_request" model="ir.actions.act_window">
+        <field name="name">Recruitment Requests</field>
+        <field name="res_model">recruitment.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_recruitment_root"
+              name="Recruitment"/>
+
+    <menuitem id="menu_recruitment_request"
+              name="Recruitment Requests"
+              parent="menu_recruitment_root"
+              action="action_recruitment_request"/>
+
+</odoo>

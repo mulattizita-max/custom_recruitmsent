@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="thank_you_page" name="Thank You Page">
+        <t t-call="website.layout">
+
+            <div class="container mt-5 text-center">
+
+                <h1>Thank You!</h1>
+
+                <p class="lead">
+                    Your application has been submitted successfully.
+                </p>
+
+                <a href="/jobs" class="btn btn-primary">
+                    Apply Again
+                </a>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>

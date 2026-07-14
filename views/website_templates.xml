@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="jobs_page" name="Job Application Page">
+        <t t-call="website.layout">
+
+            <div class="container mt-5 mb-5">
+
+                <h1 class="text-center">Apply for a Job</h1>
+
+                <form action="/jobs/submit" method="post">
+
+                    <div class="mb-3">
+                        <label>Full Name</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               required="required"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               required="required"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Phone</label>
+                        <input type="text"
+                               name="phone"
+                               class="form-control"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Position</label>
+                        <input type="text"
+                               name="position"
+                               class="form-control"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Experience</label>
+                        <textarea name="experience"
+                                  class="form-control"
+                                  rows="5"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit Application
+                    </button>
+
+                </form>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>
