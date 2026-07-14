@@ -17,8 +17,10 @@ class RecruitmentWebsite(http.Controller):
             'name': post.get('name'),
             'email': post.get('email'),
             'phone': post.get('phone'),
+            'city': post.get('city'),
+            'country': post.get('country'),
             'position': post.get('position'),
             'experience': post.get('experience'),
-        })
+        })    
 
         return request.render('custom_recruitment.thank_you_page')

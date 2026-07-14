@@ -17,7 +17,8 @@ class RecruitmentRequest(models.Model):
     email = fields.Char(string="Email")
     position = fields.Char(string="Position")
     experience = fields.Text(string="Experience")
-
+    city = fields.Char(string="City")
+    country = fields.Char(string="Country")
     # =====================
     # Interview
     # =====================
