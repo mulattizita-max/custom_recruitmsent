@@ -12,7 +12,7 @@ class RecruitmentRequest(models.Model):
     # =====================
     # Applicant Information
     # =====================
-    name = fields.Char(string="Applicant Name", required=True)
+    name = fields.Char(string="Applicant Full Name")
     phone = fields.Char(string="Phone")
     email = fields.Char(string="Email")
     position = fields.Char(string="Position")
